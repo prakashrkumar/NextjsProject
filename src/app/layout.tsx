@@ -1,9 +1,32 @@
-import React from "react";
+import type { Metadata } from "next";
+import "./globals.css";
+import ClientProvider from "@/ClientProvider";
+import UserContext from "@/context/UserContext";
 
-export default function RootLayout({ children }: { children: React.ReactNode }) {
+
+
+export const metadata: Metadata = {
+  title:"full stack project",
+  description:"all concept hai es me"
+};
+
+export default function RootLayout({ 
+  children,
+
+ }:Readonly<{
+  children: React.ReactNode
+ }>) {
   return (
     <html lang="en">
-      <body>{children}</body>
+      <body>
+        <ClientProvider>
+          <UserContext>
+              {children}
+          </UserContext>
+         
+        </ClientProvider>
+        
+       </body>
     </html>
   );
 }
